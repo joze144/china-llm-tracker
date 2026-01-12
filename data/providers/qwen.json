@@ -1,0 +1,136 @@
+{
+  "id": "qwen",
+  "name": "Qwen",
+  "company": "Alibaba Cloud",
+  "website": "https://qwenlm.github.io",
+  "apiDocs": "https://dashscope.aliyun.com",
+  "description": "Alibaba's flagship LLM series, known for strong multilingual capabilities, extensive model sizes from 0.5B to 235B, and industry-leading open-source coding models.",
+  "color": "#6366f1",
+  "models": [
+    {
+      "id": "qwen3-235b-a22b",
+      "name": "Qwen3-235B-A22B",
+      "version": "3.0",
+      "categories": ["chat", "reasoning", "coding", "math"],
+      "releaseDate": "2025-04-28",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "Apache 2.0",
+      "huggingfaceUrl": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+      "apiAvailable": true,
+      "parameterCount": "235B (22B active)",
+      "changelog": "Flagship MoE reasoning model. Hybrid thinking/non-thinking modes. Trained on 36T tokens across 119 languages. Outperforms DeepSeek-R1 on 17/23 benchmarks.",
+      "highlights": [
+        "State-of-the-art open-source reasoning model",
+        "Hybrid thinking mode for complex problems",
+        "35% total and 60% activated parameters vs DeepSeek-R1"
+      ],
+      "benchmarks": {
+        "mmlu": 86.5,
+        "humaneval": 92.1,
+        "gsm8k": 95.2,
+        "math": 90.3
+      }
+    },
+    {
+      "id": "qwq-32b",
+      "name": "QwQ-32B",
+      "version": "1.0",
+      "categories": ["reasoning", "math", "coding"],
+      "releaseDate": "2025-03-06",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "Apache 2.0",
+      "huggingfaceUrl": "https://huggingface.co/Qwen/QwQ-32B",
+      "apiAvailable": true,
+      "parameterCount": "32B",
+      "changelog": "Medium-sized reasoning model achieving performance comparable to DeepSeek-R1 (671B). Strong step-by-step reasoning capabilities.",
+      "highlights": [
+        "Competitive with 671B DeepSeek-R1 using only 32B parameters",
+        "ArenaHard: 89.5",
+        "CodeForces Elo: 1982"
+      ],
+      "benchmarks": {
+        "mmlu": 85.0,
+        "humaneval": 88.5,
+        "gsm8k": 94.0,
+        "math": 87.5
+      }
+    },
+    {
+      "id": "qwen2.5-72b-instruct",
+      "name": "Qwen2.5-72B-Instruct",
+      "version": "2.5",
+      "categories": ["chat", "reasoning", "long-context"],
+      "releaseDate": "2024-09-19",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "Qwen License",
+      "huggingfaceUrl": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+      "apiAvailable": true,
+      "parameterCount": "72B",
+      "changelog": "Major upgrade with improved reasoning and 128K context. Surpasses Llama-3.1-405B on several benchmarks. MMLU improved from 84.2 to 86.1.",
+      "highlights": [
+        "Beats Llama-3.1-405B despite smaller size",
+        "128K context window",
+        "Apache 2.0 for most sizes"
+      ],
+      "benchmarks": {
+        "mmlu": 86.1,
+        "humaneval": 86.4,
+        "gsm8k": 91.2,
+        "math": 83.1
+      }
+    },
+    {
+      "id": "qwen2.5-coder-32b",
+      "name": "Qwen2.5-Coder-32B-Instruct",
+      "version": "2.5",
+      "categories": ["coding"],
+      "releaseDate": "2024-11-12",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "Apache 2.0",
+      "huggingfaceUrl": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
+      "apiAvailable": true,
+      "parameterCount": "32B",
+      "changelog": "State-of-the-art open-source code LLM. Trained on 5.5T tokens. Performance matches GPT-4o on coding tasks. Supports 40+ programming languages.",
+      "highlights": [
+        "HumanEval pass@1: 92.7%",
+        "Aider benchmark: 73.7 (comparable to GPT-4o)",
+        "McEval multilingual: 65.9"
+      ],
+      "benchmarks": {
+        "humaneval": 92.7,
+        "mbpp": 90.2
+      }
+    },
+    {
+      "id": "qwen2-vl-72b",
+      "name": "Qwen2-VL-72B",
+      "version": "2.0",
+      "categories": ["vision", "chat"],
+      "releaseDate": "2024-08-29",
+      "contextWindow": 32768,
+      "maxOutput": 4096,
+      "openWeight": true,
+      "license": "Qwen License",
+      "huggingfaceUrl": "https://huggingface.co/Qwen/Qwen2-VL-72B-Instruct",
+      "apiAvailable": true,
+      "parameterCount": "72B",
+      "changelog": "Multimodal vision-language model. Strong image understanding, document analysis, and visual reasoning capabilities.",
+      "highlights": [
+        "State-of-the-art open-source VLM",
+        "Dynamic resolution support",
+        "Video understanding capability"
+      ],
+      "benchmarks": {
+        "mmlu": 82.0
+      }
+    }
+  ]
+}

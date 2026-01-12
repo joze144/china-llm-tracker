@@ -1,0 +1,61 @@
+---
+import type { Provider } from '../types';
+
+interface Props {
+  provider: Provider;
+}
+
+const { provider } = Astro.props;
+
+const latestModel = provider.models.reduce((latest, model) => {
+  return new Date(model.releaseDate) > new Date(latest.releaseDate) ? model : latest;
+}, provider.models[0]);
+
+const modelCount = provider.models.length;
+const openSourceCount = provider.models.filter(m => m.openWeight).length;
+---
+
+<a href={`/providers/${provider.id}`} class="provider-card block group">
+  <div class="flex items-start justify-between">
+    <div class="flex items-center space-x-3">
+      <div
+        class="w-12 h-12 rounded-lg flex items-center justify-center text-white font-bold text-lg"
+        style={`background-color: ${provider.color}`}
+      >
+        {provider.name.charAt(0)}
+      </div>
+      <div>
+        <h3 class="font-semibold text-lg text-gray-900 group-hover:text-indigo-600 transition-colors">
+          {provider.name}
+        </h3>
+        <p class="text-sm text-gray-500">{provider.company}</p>
+      </div>
+    </div>
+    <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
+  </div>
+
+  <p class="mt-3 text-sm text-gray-600 line-clamp-2">
+    {provider.description}
+  </p>
+
+  <div class="mt-4 flex items-center space-x-4 text-sm">
+    <span class="badge badge-primary">
+      {modelCount} models
+    </span>
+    <span class="badge badge-success">
+      {openSourceCount} open source
+    </span>
+  </div>
+
+  <div class="mt-4 pt-4 border-t border-gray-100">
+    <p class="text-xs text-gray-500 uppercase tracking-wide">Latest Release</p>
+    <div class="mt-1 flex items-center justify-between">
+      <span class="font-medium text-gray-900">{latestModel.name}</span>
+      <span class="text-sm text-gray-500">
+        {new Date(latestModel.releaseDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+      </span>
+    </div>
+  </div>
+</a>

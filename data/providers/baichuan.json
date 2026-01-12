@@ -1,0 +1,117 @@
+{
+  "id": "baichuan",
+  "name": "Baichuan",
+  "company": "Baichuan Intelligence",
+  "website": "https://www.baichuan-ai.com",
+  "apiDocs": "https://platform.baichuan-ai.com",
+  "description": "Baichuan focuses on Chinese language excellence and specialized vertical models. Strong in finance and healthcare domains. Backed by Alibaba and Xiaomi.",
+  "color": "#f59e0b",
+  "models": [
+    {
+      "id": "baichuan4",
+      "name": "Baichuan 4",
+      "version": "4.0",
+      "categories": ["chat", "reasoning", "vision"],
+      "releaseDate": "2024-05-22",
+      "contextWindow": 128000,
+      "maxOutput": 4096,
+      "openWeight": false,
+      "apiAvailable": true,
+      "parameterCount": "Unknown",
+      "changelog": "Fourth generation with 10%+ improvement in general capabilities. Math improved 14%, code improved 9%. Ranked #1 on SuperCLUE Chinese benchmark.",
+      "highlights": [
+        "SuperCLUE score: 80.64 (#1)",
+        "Beats GPT-4-Turbo on Chinese tasks",
+        "Strong multimodal capabilities"
+      ],
+      "benchmarks": {
+        "ceval": 82.0,
+        "cmmlu": 83.0
+      }
+    },
+    {
+      "id": "baichuan4-turbo",
+      "name": "Baichuan4-Turbo",
+      "version": "4.0",
+      "categories": ["chat"],
+      "releaseDate": "2024-06-01",
+      "contextWindow": 128000,
+      "maxOutput": 4096,
+      "openWeight": false,
+      "apiAvailable": true,
+      "parameterCount": "Unknown",
+      "changelog": "Cost-optimized version of Baichuan 4. Lowest deployment cost among similar models - runs on 2x RTX 4090.",
+      "highlights": [
+        "Runs on 2x RTX 4090",
+        "Lowest cost in class",
+        "Full Baichuan 4 capabilities"
+      ],
+      "benchmarks": {
+        "ceval": 80.0
+      }
+    },
+    {
+      "id": "baichuan4-finance",
+      "name": "Baichuan4-Finance",
+      "version": "4.0",
+      "categories": ["chat"],
+      "releaseDate": "2024-12-24",
+      "contextWindow": 128000,
+      "maxOutput": 4096,
+      "openWeight": false,
+      "apiAvailable": true,
+      "parameterCount": "Unknown",
+      "changelog": "Specialized financial model. 95%+ accuracy in banking, insurance, funds, and securities. Overall 93.62% on FLAME-Cer benchmark.",
+      "highlights": [
+        "FLAME-Cer: 93.62%",
+        "Surpasses GPT-4o on financial tasks",
+        "Domain-specific optimization"
+      ],
+      "benchmarks": {}
+    },
+    {
+      "id": "baichuan-m2plus",
+      "name": "Baichuan-M2Plus",
+      "version": "2.0",
+      "categories": ["chat"],
+      "releaseDate": "2025-03-01",
+      "contextWindow": 32768,
+      "maxOutput": 4096,
+      "openWeight": false,
+      "apiAvailable": true,
+      "parameterCount": "Unknown",
+      "changelog": "Medical domain specialized model. Significantly lower hallucination rate than general models - about 3x lower than DeepSeek.",
+      "highlights": [
+        "3x lower hallucination rate",
+        "Medical domain specialized",
+        "Better than OpenEvidence"
+      ],
+      "benchmarks": {}
+    },
+    {
+      "id": "baichuan2-13b",
+      "name": "Baichuan2-13B",
+      "version": "2.0",
+      "categories": ["chat"],
+      "releaseDate": "2023-09-06",
+      "contextWindow": 4096,
+      "maxOutput": 2048,
+      "openWeight": true,
+      "license": "Baichuan Community License",
+      "huggingfaceUrl": "https://huggingface.co/baichuan-inc/Baichuan2-13B-Chat",
+      "apiAvailable": true,
+      "parameterCount": "13B",
+      "changelog": "Open-source bilingual model with strong Chinese capabilities. Good balance of performance and efficiency.",
+      "highlights": [
+        "Open source",
+        "Strong Chinese performance",
+        "Efficient 13B size"
+      ],
+      "benchmarks": {
+        "mmlu": 59.0,
+        "ceval": 58.0,
+        "cmmlu": 62.0
+      }
+    }
+  ]
+}

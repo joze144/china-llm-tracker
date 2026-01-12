@@ -1,0 +1,146 @@
+{
+  "id": "kimi",
+  "name": "Kimi",
+  "company": "Moonshot AI",
+  "website": "https://www.kimi.com",
+  "apiDocs": "https://platform.moonshot.cn/docs",
+  "description": "Moonshot AI's Kimi series is known for pioneering long-context understanding and efficient MoE architectures. K2 became a major open-source competitor in 2025.",
+  "color": "#8b5cf6",
+  "models": [
+    {
+      "id": "kimi-k2-thinking",
+      "name": "Kimi K2 Thinking",
+      "version": "K2",
+      "categories": ["reasoning", "agents", "coding"],
+      "releaseDate": "2025-11-01",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "Modified MIT",
+      "apiAvailable": true,
+      "parameterCount": "1T (32B active)",
+      "changelog": "Reasoning and tool-using thinking agent. Can execute 200-300 sequential tool calls without human interference. State-of-the-art agentic capabilities.",
+      "highlights": [
+        "200-300 sequential tool calls",
+        "LiveCodeBench-v6: 83.1%",
+        "Advanced agentic reasoning"
+      ],
+      "benchmarks": {
+        "humaneval": 91.0,
+        "gsm8k": 96.5
+      }
+    },
+    {
+      "id": "kimi-k2",
+      "name": "Kimi K2",
+      "version": "K2",
+      "categories": ["chat", "reasoning", "coding"],
+      "releaseDate": "2025-07-14",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "Modified MIT",
+      "huggingfaceUrl": "https://huggingface.co/moonshotai/Kimi-K2",
+      "apiAvailable": true,
+      "parameterCount": "1T (32B active)",
+      "changelog": "1 trillion parameter MoE with 32B active. State-of-the-art open-source performance on coding benchmarks. Trained for $4.6M, rivaling ChatGPT and Claude.",
+      "highlights": [
+        "SOTA open-source coding performance",
+        "Trained for only $4.6M",
+        "Beats GPT-4o on multiple benchmarks"
+      ],
+      "benchmarks": {
+        "mmlu": 87.5,
+        "humaneval": 90.5,
+        "gsm8k": 95.0
+      }
+    },
+    {
+      "id": "kimi-linear",
+      "name": "Kimi Linear",
+      "version": "1.0",
+      "categories": ["chat", "long-context"],
+      "releaseDate": "2025-10-01",
+      "contextWindow": 1000000,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "Modified MIT",
+      "apiAvailable": true,
+      "parameterCount": "48B (3B active)",
+      "changelog": "Uses Kimi Delta Attention (KDA) for efficient long-context processing. Reduces memory usage and improves generation speed at longer context windows.",
+      "highlights": [
+        "1M token context window",
+        "Novel Delta Attention mechanism",
+        "Efficient memory usage"
+      ],
+      "benchmarks": {
+        "mmlu": 78.0
+      }
+    },
+    {
+      "id": "kimi-dev",
+      "name": "Kimi-Dev",
+      "version": "1.0",
+      "categories": ["coding"],
+      "releaseDate": "2025-06-01",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "Modified MIT",
+      "apiAvailable": true,
+      "parameterCount": "72B",
+      "changelog": "Coding-focused model based on Qwen2.5-72B. State-of-the-art among open source on SWE-bench Verified.",
+      "highlights": [
+        "SOTA open-source on SWE-bench Verified",
+        "Built on Qwen2.5-72B foundation",
+        "Specialized for software development"
+      ],
+      "benchmarks": {
+        "humaneval": 89.0
+      }
+    },
+    {
+      "id": "kimi-k1.5",
+      "name": "Kimi K1.5",
+      "version": "K1.5",
+      "categories": ["chat", "reasoning", "vision"],
+      "releaseDate": "2025-01-20",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": false,
+      "apiAvailable": true,
+      "parameterCount": "Unknown",
+      "changelog": "First major Kimi reasoning model. Matches OpenAI o1 in math, coding, and multimodal reasoning. Uses reinforcement learning for dynamic learning.",
+      "highlights": [
+        "Matches OpenAI o1 performance",
+        "Free with no usage limits",
+        "Long-CoT and short-CoT modes"
+      ],
+      "benchmarks": {
+        "mmlu": 85.0,
+        "gsm8k": 93.0,
+        "math": 85.0
+      }
+    },
+    {
+      "id": "kimi-vl",
+      "name": "Kimi-VL",
+      "version": "1.0",
+      "categories": ["vision"],
+      "releaseDate": "2025-04-01",
+      "contextWindow": 131072,
+      "maxOutput": 4096,
+      "openWeight": true,
+      "license": "Apache 2.0",
+      "apiAvailable": true,
+      "parameterCount": "16B (3B active)",
+      "changelog": "Open-source vision-language MoE model. Efficient multimodal understanding with only 3B active parameters.",
+      "highlights": [
+        "16B MoE with 3B active",
+        "Efficient multimodal processing",
+        "Apache 2.0 license"
+      ],
+      "benchmarks": {}
+    }
+  ]
+}

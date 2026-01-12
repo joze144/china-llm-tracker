@@ -1,0 +1,31 @@
+{
+  "name": "china_llm_aggregate",
+  "version": "1.0.0",
+  "description": "Aggregator site for Chinese LLM providers",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-data.js",
+    "fetch-updates": "node scripts/fetch-releases.js"
+  },
+  "keywords": ["llm", "ai", "chinese", "qwen", "deepseek", "kimi"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/tailwind": "^6.0.2",
+    "astro": "^5.16.8",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "recharts": "^3.6.0",
+    "tailwindcss": "^3.4.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ModelCard from '../../components/ModelCard.astro';
+import { providers, getProvider } from '../../lib/data';
+import type { Provider } from '../../types';
+
+export function getStaticPaths() {
+  return providers.map(provider => ({
+    params: { id: provider.id },
+  }));
+}
+
+const { id } = Astro.params;
+const provider = getProvider(id) as Provider;
+
+if (!provider) {
+  return Astro.redirect('/404');
+}
+
+const modelsByDate = [...provider.models].sort(
+  (a, b) => new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime()
+);
+
+const openSourceCount = provider.models.filter(m => m.openWeight).length;
+const categories = new Set(provider.models.flatMap(m => m.categories));
+---
+
+<Layout title={provider.name} description={provider.description}>
+  <!-- Header -->
+  <div class="mb-8">
+    <a href="/" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium mb-4 inline-block">
+      ← Back to all providers
+    </a>
+    <div class="flex items-start space-x-4">
+      <div
+        class="w-16 h-16 rounded-xl flex items-center justify-center text-white font-bold text-2xl flex-shrink-0"
+        style={`background-color: ${provider.color}`}
+      >
+        {provider.name.charAt(0)}
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">{provider.name}</h1>
+        <p class="text-lg text-gray-500">{provider.company}</p>
+        <p class="mt-2 text-gray-600 max-w-2xl">{provider.description}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="card text-center">
+      <p class="text-2xl font-bold" style={`color: ${provider.color}`}>{provider.models.length}</p>
+      <p class="text-sm text-gray-500">Models</p>
+    </div>
+    <div class="card text-center">
+      <p class="text-2xl font-bold text-green-600">{openSourceCount}</p>
+      <p class="text-sm text-gray-500">Open Source</p>
+    </div>
+    <div class="card text-center">
+      <p class="text-2xl font-bold text-gray-900">{categories.size}</p>
+      <p class="text-sm text-gray-500">Categories</p>
+    </div>
+    <div class="card text-center">
+      <a href={provider.website} target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-800 font-medium">
+        Visit Website →
+      </a>
+      <p class="text-sm text-gray-500">Official Site</p>
+    </div>
+  </div>
+
+  <!-- Models List -->
+  <section>
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Models</h2>
+    <div class="space-y-6">
+      {modelsByDate.map((model) => (
+        <ModelCard model={model} providerColor={provider.color} />
+      ))}
+    </div>
+  </section>
+</Layout>

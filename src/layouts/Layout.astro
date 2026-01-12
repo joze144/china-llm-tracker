@@ -1,0 +1,65 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Track and compare major Chinese LLM providers" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | China LLM Tracker</title>
+  </head>
+  <body class="min-h-screen bg-gray-50">
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <a href="/" class="flex items-center space-x-2">
+              <span class="text-2xl">🇨🇳</span>
+              <span class="font-bold text-xl text-gray-900">China LLM Tracker</span>
+            </a>
+          </div>
+          <div class="hidden sm:flex sm:items-center sm:space-x-8">
+            <a href="/" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium">
+              Home
+            </a>
+            <a href="/compare" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium">
+              Compare
+            </a>
+            <a href="/timeline" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium">
+              Timeline
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <slot />
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-500 text-sm">
+            Data collected from official sources, HuggingFace, and research papers.
+          </p>
+          <p class="text-gray-400 text-sm mt-2 md:mt-0">
+            Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BenchmarkChart from '../components/BenchmarkChart';
+import ComparisonTable from '../components/ComparisonTable';
+import { getAllModels, providers } from '../lib/data';
+
+const allModels = getAllModels();
+
+// Get top models by benchmark for default comparison
+const topModels = allModels
+  .filter(m => m.benchmarks?.mmlu || m.benchmarks?.humaneval)
+  .sort((a, b) => {
+    const aScore = (a.benchmarks?.mmlu || 0) + (a.benchmarks?.humaneval || 0);
+    const bScore = (b.benchmarks?.mmlu || 0) + (b.benchmarks?.humaneval || 0);
+    return bScore - aScore;
+  })
+  .slice(0, 8);
+
+const chartModels = topModels.map(m => ({
+  name: m.name,
+  provider: m.providerName,
+  color: m.providerColor,
+  benchmarks: m.benchmarks || {},
+}));
+---
+
+<Layout title="Compare Models">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Compare Models</h1>
+    <p class="text-gray-600">
+      Side-by-side comparison of benchmark performance across Chinese LLM providers.
+    </p>
+  </div>
+
+  <!-- Benchmark Charts -->
+  <section class="mb-12">
+    <div class="card">
+      <h2 class="text-xl font-bold text-gray-900 mb-6">Benchmark Comparison</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Bar Chart View</h3>
+          <BenchmarkChart
+            client:load
+            models={chartModels}
+            type="bar"
+            benchmarks={['mmlu', 'humaneval', 'gsm8k', 'math']}
+          />
+        </div>
+        <div>
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Radar Chart View</h3>
+          <BenchmarkChart
+            client:load
+            models={chartModels.slice(0, 4)}
+            type="radar"
+            benchmarks={['mmlu', 'humaneval', 'gsm8k', 'math']}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="mb-12">
+    <div class="card overflow-hidden p-0">
+      <div class="p-6 border-b border-gray-200">
+        <h2 class="text-xl font-bold text-gray-900">Full Comparison Table</h2>
+        <p class="text-sm text-gray-500 mt-1">
+          Showing top performing models. Green highlights indicate best score in category.
+        </p>
+      </div>
+      <ComparisonTable client:load models={topModels} />
+    </div>
+  </section>
+
+  <!-- Provider Legend -->
+  <section>
+    <h2 class="text-xl font-bold text-gray-900 mb-4">Providers</h2>
+    <div class="flex flex-wrap gap-4">
+      {providers.map(provider => (
+        <a
+          href={`/providers/${provider.id}`}
+          class="inline-flex items-center space-x-2 px-4 py-2 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors"
+        >
+          <span
+            class="w-3 h-3 rounded-full"
+            style={`background-color: ${provider.color}`}
+          />
+          <span class="text-sm font-medium text-gray-700">{provider.name}</span>
+          <span class="text-xs text-gray-500">({provider.models.length} models)</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

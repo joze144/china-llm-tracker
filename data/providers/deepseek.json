@@ -1,0 +1,135 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "company": "DeepSeek AI",
+  "website": "https://www.deepseek.com",
+  "apiDocs": "https://api-docs.deepseek.com",
+  "description": "Known for efficient MoE architectures and groundbreaking reasoning models. DeepSeek-V3 and R1 series have achieved remarkable performance with innovative training techniques.",
+  "color": "#3b82f6",
+  "models": [
+    {
+      "id": "deepseek-r1-0528",
+      "name": "DeepSeek-R1-0528",
+      "version": "R1",
+      "categories": ["reasoning", "math", "coding"],
+      "releaseDate": "2025-05-28",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "MIT",
+      "huggingfaceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
+      "apiAvailable": true,
+      "parameterCount": "671B (37B active)",
+      "changelog": "Major reasoning upgrade. AIME 2025 accuracy improved from 70% to 87.5%. Performance approaching O3 and Gemini 2.5 Pro levels.",
+      "highlights": [
+        "Intelligence Index: 68 (Artificial Analysis)",
+        "AIME 2025: 87.5%",
+        "Approaching frontier model performance"
+      ],
+      "benchmarks": {
+        "mmlu": 90.8,
+        "humaneval": 89.5,
+        "gsm8k": 97.0,
+        "math": 94.5
+      }
+    },
+    {
+      "id": "deepseek-v3.2",
+      "name": "DeepSeek-V3.2",
+      "version": "3.2",
+      "categories": ["chat", "reasoning", "coding"],
+      "releaseDate": "2025-09-01",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": false,
+      "apiAvailable": true,
+      "parameterCount": "671B (37B active)",
+      "changelog": "Latest V3 iteration with improved general capabilities. Enhanced reasoning and coding performance over V3.1.",
+      "highlights": [
+        "SWE-bench Verified: 73.1%",
+        "Improved knowledge and academic tasks",
+        "LiveCodeBench-v6: 83.3%"
+      ],
+      "benchmarks": {
+        "mmlu": 88.5,
+        "humaneval": 90.0,
+        "gsm8k": 95.5
+      }
+    },
+    {
+      "id": "deepseek-v3-0324",
+      "name": "DeepSeek-V3-0324",
+      "version": "3.0",
+      "categories": ["chat", "reasoning", "coding"],
+      "releaseDate": "2025-03-24",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "MIT",
+      "huggingfaceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+      "apiAvailable": true,
+      "parameterCount": "671B (37B active)",
+      "changelog": "Significant benchmark improvements. MMLU-Pro: 75.9 to 81.2 (+5.3). GPQA: 59.1 to 68.4 (+9.3). AIME: 39.6 to 59.4 (+19.8).",
+      "highlights": [
+        "MMLU-Pro: 81.2",
+        "GPQA: 68.4",
+        "LiveCodeBench: 49.2"
+      ],
+      "benchmarks": {
+        "mmlu": 87.5,
+        "mmlu_pro": 81.2,
+        "gpqa": 68.4,
+        "humaneval": 88.0
+      }
+    },
+    {
+      "id": "deepseek-v3",
+      "name": "DeepSeek-V3",
+      "version": "3.0",
+      "categories": ["chat", "reasoning", "coding"],
+      "releaseDate": "2024-12-26",
+      "contextWindow": 131072,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "MIT",
+      "huggingfaceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+      "apiAvailable": true,
+      "parameterCount": "671B (37B active)",
+      "changelog": "Breakthrough MoE model. 671B parameters with only 37B activated per token. Innovative load balancing and multi-token prediction. Trained on 14.8T tokens.",
+      "highlights": [
+        "Outperforms GPT-4o and Claude 3.5 Sonnet on MMLU",
+        "Cost-efficient MoE architecture",
+        "First fully open 600B+ model"
+      ],
+      "benchmarks": {
+        "mmlu": 87.1,
+        "humaneval": 86.5,
+        "gsm8k": 93.0
+      }
+    },
+    {
+      "id": "deepseek-coder-v2",
+      "name": "DeepSeek-Coder-V2",
+      "version": "2.0",
+      "categories": ["coding"],
+      "releaseDate": "2024-06-17",
+      "contextWindow": 128000,
+      "maxOutput": 8192,
+      "openWeight": true,
+      "license": "MIT",
+      "huggingfaceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct",
+      "apiAvailable": true,
+      "parameterCount": "236B (21B active)",
+      "changelog": "First open-source model to match GPT-4 Turbo on coding. Supports 338 programming languages. 128K context length.",
+      "highlights": [
+        "HumanEval: 90.2%",
+        "MBPP: 76.2%",
+        "First open model >10% on SWE-bench"
+      ],
+      "benchmarks": {
+        "humaneval": 90.2,
+        "mbpp": 76.2
+      }
+    }
+  ]
+}

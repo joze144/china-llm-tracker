@@ -1,0 +1,128 @@
+{
+  "id": "glm",
+  "name": "GLM",
+  "company": "Zhipu AI (Z.ai)",
+  "website": "https://www.zhipuai.cn",
+  "apiDocs": "https://open.bigmodel.cn/dev/api",
+  "description": "Zhipu AI's GLM series has evolved from ChatGLM to the powerful GLM-4.7, competing with GPT-5 on coding tasks. Known for strong Chinese language capabilities and open-source models.",
+  "color": "#10b981",
+  "models": [
+    {
+      "id": "glm-4.7",
+      "name": "GLM-4.7",
+      "version": "4.7",
+      "categories": ["coding", "reasoning", "math", "agents"],
+      "releaseDate": "2025-12-22",
+      "contextWindow": 200000,
+      "maxOutput": 128000,
+      "openWeight": true,
+      "license": "Apache 2.0",
+      "huggingfaceUrl": "https://huggingface.co/zai-org/GLM-4.7",
+      "apiAvailable": true,
+      "parameterCount": "400B",
+      "changelog": "Major release competing with GPT-5.2 on coding. Ranked #1 on Code Arena among open-source and domestic models. AIME 2025: 95.7% accuracy.",
+      "highlights": [
+        "LiveCodeBench: 84.9% (beats Claude 4.5)",
+        "SWE-bench Verified: 73.8% (SOTA open-source)",
+        "HLE benchmark: 42.8%"
+      ],
+      "benchmarks": {
+        "humaneval": 91.5,
+        "gsm8k": 97.0,
+        "math": 95.7
+      }
+    },
+    {
+      "id": "glm-4",
+      "name": "GLM-4",
+      "version": "4.0",
+      "categories": ["chat", "reasoning"],
+      "releaseDate": "2024-01-16",
+      "contextWindow": 128000,
+      "maxOutput": 4096,
+      "openWeight": false,
+      "apiAvailable": true,
+      "parameterCount": "Unknown",
+      "changelog": "Fourth generation GLM with significantly improved reasoning and Chinese language capabilities. 128K context window.",
+      "highlights": [
+        "128K context window",
+        "Strong Chinese understanding",
+        "Competitive with GPT-4"
+      ],
+      "benchmarks": {
+        "mmlu": 81.5,
+        "ceval": 85.0,
+        "cmmlu": 84.0
+      }
+    },
+    {
+      "id": "glm-4-9b",
+      "name": "GLM-4-9B",
+      "version": "4.0",
+      "categories": ["chat"],
+      "releaseDate": "2024-06-05",
+      "contextWindow": 128000,
+      "maxOutput": 4096,
+      "openWeight": true,
+      "license": "Apache 2.0",
+      "huggingfaceUrl": "https://huggingface.co/THUDM/glm-4-9b",
+      "apiAvailable": true,
+      "parameterCount": "9B",
+      "changelog": "Efficient open-source version of GLM-4. Strong performance for its size with 128K context support.",
+      "highlights": [
+        "Apache 2.0 license",
+        "128K context",
+        "Efficient 9B parameters"
+      ],
+      "benchmarks": {
+        "mmlu": 72.0,
+        "ceval": 75.0
+      }
+    },
+    {
+      "id": "codegeex-4",
+      "name": "CodeGeeX-4",
+      "version": "4.0",
+      "categories": ["coding"],
+      "releaseDate": "2024-07-01",
+      "contextWindow": 32768,
+      "maxOutput": 4096,
+      "openWeight": true,
+      "license": "Apache 2.0",
+      "huggingfaceUrl": "https://huggingface.co/THUDM/codegeex4-all-9b",
+      "apiAvailable": true,
+      "parameterCount": "9B",
+      "changelog": "Code generation model built on GLM-4-9B. IDE extensions available for VS Code, JetBrains, and more.",
+      "highlights": [
+        "IDE integration available",
+        "Multi-language support",
+        "Open source"
+      ],
+      "benchmarks": {
+        "humaneval": 78.5,
+        "mbpp": 75.0
+      }
+    },
+    {
+      "id": "cogvlm2",
+      "name": "CogVLM2",
+      "version": "2.0",
+      "categories": ["vision"],
+      "releaseDate": "2024-05-24",
+      "contextWindow": 8192,
+      "maxOutput": 2048,
+      "openWeight": true,
+      "license": "Apache 2.0",
+      "huggingfaceUrl": "https://huggingface.co/THUDM/cogvlm2-llama3-chat-19B",
+      "apiAvailable": true,
+      "parameterCount": "19B",
+      "changelog": "Vision-language model based on Llama 3. Strong image understanding and visual reasoning capabilities.",
+      "highlights": [
+        "Built on Llama 3",
+        "Strong OCR capabilities",
+        "Video understanding support"
+      ],
+      "benchmarks": {}
+    }
+  ]
+}
